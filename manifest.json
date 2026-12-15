@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "name": "YouTube Clickbait Detector",
+  "version": "0.1.0",
+  "description": "Shows a clickbait probability next to every YouTube video title, using a local ML model.",
+  "browser_specific_settings": {
+    "gecko": { "id": "clickbait-detector@local" }
+  },
+  "permissions": ["http://127.0.0.1:8000/*"],
+  "background": { "scripts": ["background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
